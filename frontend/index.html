@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Personal resume and portfolio of a Computer Science graduate and Cloud Developer.">
+    <title>Your Name | Software & Cloud Developer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar container">
+            <a href="#" class="logo">YourName<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <p>
+            Visitors: <span id="visitor-count">Loading...</span>
+        </p>
+        <section class="hero container">
+            <div class="hero-content">
+                <p class="eyebrow">HELLO, I'M</p>
+
+                <h1>Your Name</h1>
+
+                <h2>Computer Science Graduate
+                    <span>& Cloud Developer</span>
+                </h2>
+
+                <p class="intro">
+                    I enjoy building practical software solutions and
+                    exploring cloud technologies. Currently expanding
+                    my expertise in AWS, backend development, and
+                    intelligent applications.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn primary">View Projects</a>
+                    <a href="#contact" class="btn secondary">Contact Me</a>
+                </div>
+
+                <div class="social-links">
+                    <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" rel="noopener noreferrer">LinkedIn
+                        ↗</a>
+                </div>
+            </div>
+
+            <div class="hero-card">
+                <div class="card-top">
+                    <span class="status-dot"></span>
+                    Currently learning AWS
+                </div>
+                <div class="code-preview">
+                    <p><span class="purple">const</span> developer = {</p>
+                    <p class="indent">name: <span class="green">"Your Name"</span>,</p>
+                    <p class="indent">focus: <span class="green">"Cloud & AI"</span>,</p>
+                    <p class="indent">learning: <span class="green">"AWS"</span>,</p>
+                    <p class="indent">available: <span class="orange">true</span></p>
+                    <p>};</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section container">
+            <p class="eyebrow">01 / ABOUT</p>
+            <h2 class="section-title">A little about me</h2>
+
+            <p class="section-text">
+                I'm a Computer Science graduate interested in software
+                engineering, cloud computing, and artificial intelligence.
+                I enjoy understanding how systems work and turning ideas
+                into applications that solve real problems.
+            </p>
+        </section>
+
+        <section id="skills" class="section container">
+            <p class="eyebrow">02 / SKILLS</p>
+            <h2 class="section-title">Technologies I work with</h2>
+
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>Programming</h3>
+                    <p>Python · Java · JavaScript · SQL</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Cloud & AWS</h3>
+                    <p>S3 · Lambda · IAM · CloudFront · DynamoDB</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Development</h3>
+                    <p>HTML · CSS · Git · REST APIs</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>AI & Data</h3>
+                    <p>Machine Learning · Deep Learning · Knowledge Graphs</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section container">
+            <p class="eyebrow">03 / PROJECTS</p>
+            <h2 class="section-title">Things I've built</h2>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <p class="project-number">01</p>
+                    <h3>Biomedical Knowledge Graph</h3>
+                    <p>
+                        Developed a scalable pipeline to construct
+                        biomedical knowledge graphs using UMLS data
+                        for downstream drug recommendation.
+                    </p>
+                    <div class="tags">
+                        <span>Python</span>
+                        <span>PyTorch</span>
+                        <span>Neo4j</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <p class="project-number">02</p>
+                    <h3>AWS Image Tagger</h3>
+                    <p>
+                        Built a serverless image tagging application
+                        using AWS services to process uploaded images
+                        and identify their contents.
+                    </p>
+                    <div class="tags">
+                        <span>AWS</span>
+                        <span>Lambda</span>
+                        <span>Rekognition</span>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <p class="project-number">03</p>
+                    <h3>Cloud Resume Challenge</h3>
+                    <p>
+                        Building a cloud-hosted personal portfolio
+                        with serverless backend, automated deployment,
+                        and infrastructure as code.
+                    </p>
+                    <div class="tags">
+                        <span>AWS</span>
+                        <span>Python</span>
+                        <span>CDK</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="education" class="section container">
+            <p class="eyebrow">04 / EDUCATION</p>
+            <h2 class="section-title">Education & Certifications</h2>
+
+            <div class="timeline-item">
+                <div>
+                    <h3>Bachelor of Technology – Computer Science</h3>
+                    <p>Your University</p>
+                </div>
+                <span>2022 – 2026</span>
+            </div>
+
+            <div class="timeline-item">
+                <div>
+                    <h3>AWS Certified Cloud Practitioner</h3>
+                    <p>Amazon Web Services</p>
+                </div>
+                <span>2026</span>
+            </div>
+
+            <div class="timeline-item">
+                <div>
+                    <h3>AWS Certified AI Practitioner</h3>
+                    <p>Amazon Web Services</p>
+                </div>
+                <span>2026</span>
+            </div>
+        </section>
+
+        <section id="contact" class="section container contact-section">
+            <p class="eyebrow">05 / CONTACT</p>
+            <h2 class="section-title">Let's connect.</h2>
+
+            <p class="section-text">
+                Interested in opportunities, collaborations,
+                or simply having a conversation?
+            </p>
+
+            <a href="mailto:YOUR_EMAIL@example.com" class="btn primary">
+                Get in touch ↗
+            </a>
+        </section>
+    </main>
+
+    <footer class="container">
+        <p>© <span id="year"></span> Your Name. Built with HTML, CSS & AWS.</p>
+        <a href="#">Back to top ↑</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
