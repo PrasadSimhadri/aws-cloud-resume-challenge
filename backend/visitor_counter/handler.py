@@ -1,32 +1,53 @@
+
 import json
 import os
-import importlib
-
-boto3 = importlib.import_module("boto3")
+import boto3
 
 dynamodb = boto3.resource("dynamodb")
 table = dynamodb.Table(os.environ["TABLE_NAME"])
 
 
-def lambda_handler(event, context):
+def increment_counter(table):
     response = table.update_item(
-        Key={"id": "visitor_count"},
+        Key={"id": "visitors"},
         UpdateExpression="ADD #count :increment",
-        ExpressionAttributeNames={"#count": "count"},
-        ExpressionAttributeValues={":increment": 1},
-        ReturnValues="UPDATED_NEW",
+        ExpressionAttributeNames={
+            "#count": "count"
+        },
+        ExpressionAttributeValues={
+            ":increment": 1
+        },
+        ReturnValues="UPDATED_NEW"
     )
 
-    visitor_count = int(response["Attributes"]["count"])
-
-    return {
-        "statusCode": 200,
-        "headers": {
-            "Content-Type": "application/json",
-            "Access-Control-Allow-Origin": "*",
-        },
-        "body": json.dumps({"visitorCount": visitor_count}),
-    }
+    return int(response["Attributes"]["count"])
 
 
-# Updated through GitHub Actions CI/CD
+def lambda_handler(event, context):
+    try:
+        count = increment_counter(table)
+
+        return {
+            "statusCode": 200,
+            "headers": {
+                "Content-Type": "application/json",
+                "Access-Control-Allow-Origin": "*"
+            },
+            "body": json.dumps({
+                "count": count
+            })
+        }
+
+    except Exception:
+        print("Error updating visitor counter")
+
+        return {
+            "statusCode": 500,
+            "headers": {
+                "Content-Type": "application/json",
+                "Access-Control-Allow-Origin": "*"
+            },
+            "body": json.dumps({
+                "message": "Internal server error"
+            })
+        }

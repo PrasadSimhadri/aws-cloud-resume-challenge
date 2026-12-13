@@ -11,6 +11,8 @@ from aws_cdk import (
     aws_apigateway as apigateway,
 )
 
+from aws_cdk import aws_logs as logs
+
 
 class ResumeBackendStack(Stack):
 
@@ -26,6 +28,15 @@ class ResumeBackendStack(Stack):
                 name="id", type=dynamodb.AttributeType.STRING
             ),
             billing_mode=dynamodb.BillingMode.PAY_PER_REQUEST,
+            point_in_time_recovery=True,
+            removal_policy=RemovalPolicy.DESTROY,
+        )
+
+        lambda_log_group = logs.LogGroup(
+            self,
+            "VisitorCounterLogGroup",
+            log_group_name=f"/aws/lambda/ResumeVisitorCounterFunction",
+            retention=logs.RetentionDays.ONE_MONTH,
             removal_policy=RemovalPolicy.DESTROY,
         )
 
@@ -40,11 +51,13 @@ class ResumeBackendStack(Stack):
         counter_function = lambda_.Function(
             self,
             "VisitorCounterFunction",
+            function_name="ResumeVisitorCounterFunction",
             runtime=lambda_.Runtime.PYTHON_3_12,
             handler="handler.lambda_handler",
             code=lambda_.Code.from_asset(str(lambda_path)),
             timeout=Duration.seconds(10),
             environment={"TABLE_NAME": visitor_table.table_name},
+            log_group=lambda_log_group,
         )
 
         # 4. Grant Lambda permission to access DynamoDB
@@ -56,6 +69,9 @@ class ResumeBackendStack(Stack):
             "VisitorCounterAPI",
             rest_api_name="Resume Visitor Counter API",
             description="API for the Cloud Resume Challenge visitor counter",
+            deploy_options=apigateway.StageOptions(
+                throttling_rate_limit=5, throttling_burst_limit=10
+            ),
             default_cors_preflight_options=apigateway.CorsOptions(
                 allow_origins=["*"],
                 allow_methods=["GET"],

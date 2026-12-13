@@ -47,6 +47,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Install test dependencies
+        run: |
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run Lambda unit tests
+        working-directory: backend/visitor_counter
+        run: |
+          python -m pytest tests -v
+
       - name: Check GitHub repository and branch
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
